@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyMate AI - Yapay zeka destekli akıllı ders asistanı. Notlarınızı özetleyin, quiz oluşturun ve kişiselleştirilmiş çalışma planı alın.">
+    <meta name="keywords" content="yapay zeka, ders asistanı, öğrenme, quiz, çalışma planı, not özeti">
+    <meta name="author" content="StudyMate AI">
+    <title>StudyMate AI - Akıllı Ders Asistanı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span class="material-icons-outlined">school</span>
+                </div>
+                <span class="logo-text">StudyMate <span class="ai-badge">AI</span></span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                <span class="material-icons-outlined">dashboard</span>
+                <span class="nav-label">Ana Sayfa</span>
+            </a>
+            <a href="#" class="nav-item" data-section="notes" id="nav-notes">
+                <span class="material-icons-outlined">description</span>
+                <span class="nav-label">Notlarım</span>
+            </a>
+            <a href="#" class="nav-item" data-section="summary" id="nav-summary">
+                <span class="material-icons-outlined">auto_awesome</span>
+                <span class="nav-label">AI Özet</span>
+            </a>
+            <a href="#" class="nav-item" data-section="quiz" id="nav-quiz">
+                <span class="material-icons-outlined">quiz</span>
+                <span class="nav-label">Quiz</span>
+            </a>
+            <a href="#" class="nav-item" data-section="plan" id="nav-plan">
+                <span class="material-icons-outlined">calendar_today</span>
+                <span class="nav-label">Çalışma Planı</span>
+            </a>
+            <a href="#" class="nav-item" data-section="progress" id="nav-progress">
+                <span class="material-icons-outlined">trending_up</span>
+                <span class="nav-label">İlerleme</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="version-info">
+                <span class="material-icons-outlined">info</span>
+                <span>v1.0.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========== MOBILE OVERLAY ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span class="material-icons-outlined">menu</span>
+                </button>
+                <h1 class="page-title" id="pageTitle">Ana Sayfa</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <span class="material-icons-outlined">search</span>
+                    <input type="text" placeholder="Ara..." id="globalSearch">
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section class="page-section active" id="section-dashboard">
+                <!-- Welcome -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Hoş geldin! 👋</h2>
+                        <p>Bugün çalışmaya hazır mısın? Notlarını yükle, AI ile özetle ve quiz çözerek öğrenimini pekiştir.</p>
+                    </div>
+                    <div class="welcome-illustration">
+                        <span class="material-icons-outlined">rocket_launch</span>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon"><span class="material-icons-outlined">description</span></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statNotes">0</span>
+                            <span class="stat-label">Toplam Not</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon"><span class="material-icons-outlined">auto_awesome</span></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statSummaries">0</span>
+                            <span class="stat-label">AI Özet</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon"><span class="material-icons-outlined">quiz</span></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statQuizzes">0</span>
+                            <span class="stat-label">Quiz Çözüldü</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon"><span class="material-icons-outlined">emoji_events</span></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="statScore">0%</span>
+                            <span class="stat-label">Başarı Oranı</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-header">
+                    <h3>Hızlı İşlemler</h3>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-card" onclick="App.navigate('notes'); App.openNoteModal();">
+                        <span class="material-icons-outlined">note_add</span>
+                        <span>Not Ekle</span>
+                    </button>
+                    <button class="action-card" onclick="App.navigate('quiz')">
+                        <span class="material-icons-outlined">play_circle</span>
+                        <span>Quiz Çöz</span>
+                    </button>
+                    <button class="action-card" onclick="App.navigate('plan')">
+                        <span class="material-icons-outlined">event_note</span>
+                        <span>Plan Görüntüle</span>
+                    </button>
+                    <button class="action-card" onclick="App.navigate('progress')">
+                        <span class="material-icons-outlined">bar_chart</span>
+                        <span>İlerleme</span>
+                    </button>
+                </div>
+
+                <!-- Recent Notes -->
+                <div class="section-header">
+                    <h3>Son Notlar</h3>
+                    <a href="#" class="see-all" onclick="App.navigate('notes'); return false;">Tümünü Gör →</a>
+                </div>
+                <div class="recent-notes" id="recentNotes">
+                    <div class="empty-state small">
+                        <span class="material-icons-outlined">note_add</span>
+                        <p>Henüz not eklemediniz</p>
+                    </div>
+                </div>
+
+                <!-- Activity Chart -->
+                <div class="section-header">
+                    <h3>Haftalık Aktivite</h3>
+                </div>
+                <div class="chart-card">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- ===== NOTES ===== -->
+            <section class="page-section" id="section-notes">
+                <div class="section-toolbar">
+                    <div class="toolbar-left">
+                        <select id="noteFilterSubject" class="filter-select">
+                            <option value="all">Tüm Dersler</option>
+                            <option value="matematik">Matematik</option>
+                            <option value="fizik">Fizik</option>
+                            <option value="kimya">Kimya</option>
+                            <option value="biyoloji">Biyoloji</option>
+                            <option value="tarih">Tarih</option>
+                            <option value="edebiyat">Edebiyat</option>
+                            <option value="cografya">Coğrafya</option>
+                            <option value="ingilizce">İngilizce</option>
+                            <option value="diger">Diğer</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="App.openNoteModal()" id="addNoteBtn">
+                        <span class="material-icons-outlined">add</span>
+                        Not Ekle
+                    </button>
+                </div>
+                <div class="notes-grid" id="notesGrid">
+                    <div class="empty-state" id="notesEmptyState">
+                        <span class="material-icons-outlined">description</span>
+                        <h3>Henüz not yok</h3>
+                        <p>İlk notunu ekleyerek başla! AI ile özetini çıkarabileceğin.</p>
+                        <button class="btn btn-primary" onclick="App.openNoteModal()">
+                            <span class="material-icons-outlined">add</span>
+                            İlk Notunu Ekle
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== AI SUMMARY ===== -->
+            <section class="page-section" id="section-summary">
+                <div class="summaries-list" id="summariesList">
+                    <div class="empty-state" id="summaryEmptyState">
+                        <span class="material-icons-outlined">auto_awesome</span>
+                        <h3>Henüz özet oluşturulmadı</h3>
+                        <p>Notlarınızdan AI özet oluşturmak için önce not ekleyin, ardından not kartındaki "AI Özet" butonuna tıklayın.</p>
+                        <button class="btn btn-primary" onclick="App.navigate('notes')">
+                            <span class="material-icons-outlined">description</span>
+                            Notlarıma Git
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== QUIZ ===== -->
+            <section class="page-section" id="section-quiz">
+                <!-- Quiz List View -->
+                <div id="quizListView">
+                    <div class="section-toolbar">
+                        <p class="toolbar-info">Notlarınızdan otomatik quiz oluşturun ve bilginizi test edin.</p>
+                    </div>
+                    <div class="quiz-available" id="quizAvailable">
+                        <div class="empty-state" id="quizEmptyState">
+                            <span class="material-icons-outlined">quiz</span>
+                            <h3>Quiz hazır değil</h3>
+                            <p>Quiz oluşturmak için önce not ekleyin ve AI özet çıkarın. Ardından quiz otomatik olarak oluşturulacak.</p>
+                            <button class="btn btn-primary" onclick="App.navigate('notes')">
+                                <span class="material-icons-outlined">description</span>
+                                Not Ekle
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Past Results -->
+                    <div class="section-header" id="pastResultsHeader" style="display:none;">
+                        <h3>Geçmiş Sonuçlar</h3>
+                    </div>
+                    <div class="quiz-results-list" id="quizResultsList"></div>
+                </div>
+
+                <!-- Quiz Taking View -->
+                <div id="quizTakingView" style="display:none;">
+                    <div class="quiz-header">
+                        <div class="quiz-meta">
+                            <h3 id="quizTitle">Quiz</h3>
+                            <span class="quiz-progress" id="quizProgress">Soru 1/10</span>
+                        </div>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-question-card" id="quizQuestionCard">
+                        <div class="question-number" id="questionNumber">Soru 1</div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="question-options" id="questionOptions"></div>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="btn btn-secondary" id="quizPrevBtn" onclick="App.prevQuestion()" disabled>
+                            <span class="material-icons-outlined">arrow_back</span> Önceki
+                        </button>
+                        <button class="btn btn-primary" id="quizNextBtn" onclick="App.nextQuestion()">
+                            Sonraki <span class="material-icons-outlined">arrow_forward</span>
+                        </button>
+                        <button class="btn btn-success" id="quizFinishBtn" onclick="App.finishQuiz()" style="display:none;">
+                            <span class="material-icons-outlined">check_circle</span> Bitir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result View -->
+                <div id="quizResultView" style="display:none;">
+                    <div class="result-card">
+                        <div class="result-score-circle">
+                            <span class="result-score" id="resultScore">0%</span>
+                        </div>
+                        <h3 class="result-title" id="resultTitle">Quiz Tamamlandı!</h3>
+                        <p class="result-message" id="resultMessage"></p>
+                        <div class="result-stats">
+                            <div class="result-stat">
+                                <span class="result-stat-value correct" id="resultCorrect">0</span>
+                                <span class="result-stat-label">Doğru</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="result-stat-value wrong" id="resultWrong">0</span>
+                                <span class="result-stat-label">Yanlış</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="result-stat-value total" id="resultTotal">0</span>
+                                <span class="result-stat-label">Toplam</span>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" onclick="App.showQuizList()">
+                                <span class="material-icons-outlined">arrow_back</span> Quizlere Dön
+                            </button>
+                            <button class="btn btn-secondary" id="retakeQuizBtn">
+                                <span class="material-icons-outlined">replay</span> Tekrar Çöz
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Review Section -->
+                    <div class="section-header">
+                        <h3>Soru İnceleme</h3>
+                    </div>
+                    <div class="review-list" id="reviewList"></div>
+                </div>
+            </section>
+
+            <!-- ===== STUDY PLAN ===== -->
+            <section class="page-section" id="section-plan">
+                <div class="section-toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn btn-icon" onclick="App.prevWeek()">
+                            <span class="material-icons-outlined">chevron_left</span>
+                        </button>
+                        <span class="week-label" id="weekLabel">Bu Hafta</span>
+                        <button class="btn btn-icon" onclick="App.nextWeek()">
+                            <span class="material-icons-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" onclick="App.openTaskModal()" id="addTaskBtn">
+                        <span class="material-icons-outlined">add</span>
+                        Görev Ekle
+                    </button>
+                </div>
+
+                <div class="plan-grid" id="planGrid">
+                    <!-- Days will be rendered by JS -->
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="plan-summary">
+                    <div class="plan-summary-card">
+                        <h4>Haftalık İlerleme</h4>
+                        <div class="plan-progress-bar">
+                            <div class="plan-progress-fill" id="planProgressFill" style="width:0%"></div>
+                        </div>
+                        <span class="plan-progress-text" id="planProgressText">0% tamamlandı</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROGRESS ===== -->
+            <section class="page-section" id="section-progress">
+                <div class="progress-overview">
+                    <div class="progress-score-card">
+                        <div class="score-ring">
+                            <svg viewBox="0 0 120 120">
+                                <circle class="score-ring-bg" cx="60" cy="60" r="52"/>
+                                <circle class="score-ring-fill" cx="60" cy="60" r="52" id="scoreRing"/>
+                            </svg>
+                            <div class="score-ring-text">
+                                <span class="score-value" id="overallScore">0%</span>
+                                <span class="score-label">Genel Başarı</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-mini-stats">
+                        <div class="mini-stat">
+                            <span class="material-icons-outlined">description</span>
+                            <div>
+                                <strong id="progNotes">0</strong>
+                                <span>Not</span>
+                            </div>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="material-icons-outlined">auto_awesome</span>
+                            <div>
+                                <strong id="progSummaries">0</strong>
+                                <span>Özet</span>
+                            </div>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="material-icons-outlined">quiz</span>
+                            <div>
+                                <strong id="progQuizzes">0</strong>
+                                <span>Quiz</span>
+                            </div>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="material-icons-outlined">task_alt</span>
+                            <div>
+                                <strong id="progTasks">0</strong>
+                                <span>Görev</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>Quiz Puanları</h4>
+                        <canvas id="quizScoreChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Ders Dağılımı</h4>
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="section-header">
+                    <h3>Başarımlar</h3>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <div class="achievement-card locked" data-achievement="first-note">
+                        <span class="achievement-icon">📝</span>
+                        <span class="achievement-title">İlk Adım</span>
+                        <span class="achievement-desc">İlk notunu ekle</span>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="five-notes">
+                        <span class="achievement-icon">📚</span>
+                        <span class="achievement-title">Koleksiyoncu</span>
+                        <span class="achievement-desc">5 not ekle</span>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="first-summary">
+                        <span class="achievement-icon">✨</span>
+                        <span class="achievement-title">AI Ustası</span>
+                        <span class="achievement-desc">İlk AI özetini oluştur</span>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="first-quiz">
+                        <span class="achievement-icon">🎯</span>
+                        <span class="achievement-title">Quiz Avcısı</span>
+                        <span class="achievement-desc">İlk quizi tamamla</span>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="perfect-quiz">
+                        <span class="achievement-icon">🏆</span>
+                        <span class="achievement-title">Mükemmeliyetçi</span>
+                        <span class="achievement-desc">Bir quizden %100 al</span>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="ten-quizzes">
+                        <span class="achievement-icon">🔥</span>
+                        <span class="achievement-title">Ateş Topu</span>
+                        <span class="achievement-desc">10 quiz çöz</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========== NOTE MODAL ========== -->
+    <div class="modal-overlay" id="noteModalOverlay">
+        <div class="modal" id="noteModal">
+            <div class="modal-header">
+                <h3 id="noteModalTitle">Yeni Not Ekle</h3>
+                <button class="modal-close" onclick="App.closeNoteModal()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="noteTitle">Başlık</label>
+                    <input type="text" id="noteTitle" placeholder="Ör: Hücre Bölünmesi" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="noteSubject">Ders</label>
+                    <select id="noteSubject" class="form-input">
+                        <option value="matematik">Matematik</option>
+                        <option value="fizik">Fizik</option>
+                        <option value="kimya">Kimya</option>
+                        <option value="biyoloji">Biyoloji</option>
+                        <option value="tarih">Tarih</option>
+                        <option value="edebiyat">Edebiyat</option>
+                        <option value="cografya">Coğrafya</option>
+                        <option value="ingilizce">İngilizce</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">Not İçeriği</label>
+                    <textarea id="noteContent" placeholder="Ders notlarınızı buraya yazın veya yapıştırın..." class="form-textarea" rows="10"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeNoteModal()">İptal</button>
+                <button class="btn btn-primary" onclick="App.saveNote()" id="saveNoteBtn">
+                    <span class="material-icons-outlined">save</span>
+                    Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TASK MODAL ========== -->
+    <div class="modal-overlay" id="taskModalOverlay">
+        <div class="modal" id="taskModal">
+            <div class="modal-header">
+                <h3>Görev Ekle</h3>
+                <button class="modal-close" onclick="App.closeTaskModal()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="taskTitle">Görev</label>
+                    <input type="text" id="taskTitle" placeholder="Ör: Matematik tekrar" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="taskDay">Gün</label>
+                    <select id="taskDay" class="form-input">
+                        <option value="0">Pazartesi</option>
+                        <option value="1">Salı</option>
+                        <option value="2">Çarşamba</option>
+                        <option value="3">Perşembe</option>
+                        <option value="4">Cuma</option>
+                        <option value="5">Cumartesi</option>
+                        <option value="6">Pazar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskSubject">Ders</label>
+                    <select id="taskSubject" class="form-input">
+                        <option value="matematik">Matematik</option>
+                        <option value="fizik">Fizik</option>
+                        <option value="kimya">Kimya</option>
+                        <option value="biyoloji">Biyoloji</option>
+                        <option value="tarih">Tarih</option>
+                        <option value="edebiyat">Edebiyat</option>
+                        <option value="cografya">Coğrafya</option>
+                        <option value="ingilizce">İngilizce</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskType">Tür</label>
+                    <select id="taskType" class="form-input">
+                        <option value="study">📖 Ders Çalışma</option>
+                        <option value="review">🔁 Tekrar</option>
+                        <option value="quiz">📝 Quiz Çöz</option>
+                        <option value="summary">✨ Özet Çıkar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeTaskModal()">İptal</button>
+                <button class="btn btn-primary" onclick="App.saveTask()">
+                    <span class="material-icons-outlined">save</span>
+                    Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== NOTE VIEW MODAL ========== -->
+    <div class="modal-overlay" id="noteViewOverlay">
+        <div class="modal modal-large" id="noteViewModal">
+            <div class="modal-header">
+                <h3 id="noteViewTitle">Not Detayı</h3>
+                <button class="modal-close" onclick="App.closeNoteView()">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="note-view-meta" id="noteViewMeta"></div>
+                <div class="note-view-content" id="noteViewContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeNoteView()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
